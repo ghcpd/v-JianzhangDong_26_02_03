@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="prettytable",
-    version="1.0.1",
+    version="1.0.0",
     description="A simple Python library for displaying tabular data in ASCII table format",
     author="Test",
     license="BSD",
