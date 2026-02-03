@@ -1,6 +1,7 @@
-"""Tests for PrettyTable - all tests should pass after fixing the unused parameter"""
+"""Tests for PrettyTable with 'options' parameter removed from formatting methods"""
 
 import pytest
+import inspect
 from prettytable import PrettyTable, ALL, FRAME, HEADER, NONE
 
 
@@ -169,36 +170,38 @@ class TestFormatting:
         assert "3.14" in output
 
 
-class TestFixedMethods:
-    """Tests specifically for the fixed _format_row and _format_rows methods"""
+class TestUnusedOptionsParameter:
+    """Tests updated to verify options parameter removal in formatting methods"""
     
-    def test_format_row_no_options_parameter(self):
-        """Verify that _format_row now works without options parameter"""
+    def test_format_row_signature_and_output(self):
+        """_format_row should not accept an 'options' parameter and should format values consistently"""
         table = PrettyTable(["Name", "Age"])
         table.add_row(["Alice", 30])
         
-        row = table._rows[0]
-        # FIXED: _format_row now takes only row parameter
-        formatted = table._format_row(row)
+        # Signature check
+        sig = inspect.signature(table._format_row)
+        assert "options" not in sig.parameters
         
-        # The formatted row should correctly format values
+        # Behavior check
+        row = table._rows[0]
+        formatted = table._format_row(row)
         assert formatted == ["Alice", "30"]
     
-    def test_format_rows_no_options_parameter(self):
-        """Verify that _format_rows now works without options parameter"""
+    def test_format_rows_signature_and_output(self):
+        """_format_rows should not accept 'options' parameter and should format rows"""
         table = PrettyTable(["Name", "Age"])
         table.add_row(["Alice", 30])
         table.add_row(["Bob", 25])
         
-        # FIXED: _format_rows now takes only rows parameter
-        formatted = table._format_rows(table._rows)
+        sig = inspect.signature(table._format_rows)
+        assert "options" not in sig.parameters
         
-        # The result is just formatted values
+        formatted = table._format_rows(table._rows)
         assert formatted == [["Alice", "30"], ["Bob", "25"]]
 
 
 class TestMultipleCallSites:
-    """Test that all call sites of _format_rows work correctly after fix"""
+    """Test that all call sites of _format_rows work correctly"""
     
     def test_get_string_calls_format_rows(self):
         """Test that get_string uses _format_rows correctly"""

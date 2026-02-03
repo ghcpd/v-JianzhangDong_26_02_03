@@ -1,0 +1,28 @@
+Checking signatures...
+PASS: after._format_row does not accept 'options'
+PASS: after._format_rows does not accept 'options'
+Checking that calling _format_row with an options arg raises TypeError...
+PASS: after._format_row rejects an extra options argument (TypeError)
+Checking functional equivalence between case_before and case_after outputs...
+PASS: get_string matched for opts={}
+PASS: get_html_string matched for opts={}
+PASS: get_csv_string matched for opts={}
+PASS: get_string matched for opts={'fields': ['A']}
+PASS: get_html_string matched for opts={'fields': ['A']}
+PASS: get_csv_string matched for opts={'fields': ['A']}
+PASS: get_string matched for opts={'header': False}
+PASS: get_html_string matched for opts={'header': False}
+PASS: get_csv_string matched for opts={'header': False}
+PASS: get_string matched for opts={'border': False}
+PASS: get_html_string matched for opts={'border': False}
+PASS: get_csv_string matched for opts={'border': False}
+PASS: get_string matched for opts={'start': 0, 'end': 1}
+PASS: get_html_string matched for opts={'start': 0, 'end': 1}
+PASS: get_csv_string matched for opts={'start': 0, 'end': 1}
+PASS: get_string matched for opts={'sortby': 'A'}
+PASS: get_html_string matched for opts={'sortby': 'A'}
+PASS: get_csv_string matched for opts={'sortby': 'A'}
+Checking _format_rows output correctness...
+PASS: _format_rows produces expected formatted output
+
+FINAL RESULT: PASS - All verification checks succeeded.
