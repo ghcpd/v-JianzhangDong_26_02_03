@@ -1,14 +1,14 @@
 """
-Demo script showing PrettyTable functionality after fixing the unused options parameter.
+Demo script showing PrettyTable functionality with the unused options parameter bug.
 
-This demonstrates that all functionality works correctly after removing the
-unused 'options' parameter from _format_rows and _format_row methods.
+This demonstrates all the call sites where the unused 'options' parameter is passed
+to _format_rows and _format_row methods.
 """
 
 from prettytable import PrettyTable
 
 print("=" * 70)
-print("PrettyTable Demo - Case After (unused options parameter removed)")
+print("PrettyTable Demo - Case Before (with unused options parameter)")
 print("=" * 70)
 
 # Create a simple table
@@ -43,6 +43,6 @@ csv = table.get_csv_string()
 print(csv)
 
 print("\n" + "=" * 70)
-print("Fix: The unused 'options' parameter has been removed!")
-print("All functionality works correctly without the unused parameter.")
+print("Issue: The 'options' parameter in _format_row is NEVER used!")
+print("It's passed from _format_rows but has no effect on the output.")
 print("=" * 70)
