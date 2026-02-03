@@ -1,25 +1,21 @@
-# PrettyTable - Case After (Issue PR138 Fixed)
+# PrettyTable - Case Before (Issue PR138)
 
-This is the fixed version where the unused `options` parameter has been removed 
-from the `_format_row` and `_format_rows` methods.
+This is a minimal but complete reproduction of the issue where the `options` parameter 
+is unused in the `_format_row` and `_format_rows` methods.
 
-## What Was Fixed
+## Issue Description
 
-The issue has been resolved by:
+The `_format_rows` method accepts an `options` parameter and passes it to `_format_row`,
+but `_format_row` never actually uses this parameter. This is an unused argument that 
+should be removed.
 
-1. Removing the unused `options` parameter from `_format_row` method signature
-2. Removing the `options` parameter from `_format_rows` method signature
-3. Updating all call sites to no longer pass the `options` argument
-
-## Changes Made
+## Bug Location
 
 In `src/prettytable/prettytable.py`:
 
-- Line ~145: `def _format_row(self, row):` - Removed unused `options` parameter
-- Line ~151: `def _format_rows(self, rows):` - Removed `options` parameter and updated call
-- Line ~226: `formatted_rows = self._format_rows(rows)` - Removed `options` argument
-- Line ~269: `formatted_rows = self._format_rows(rows)` - Removed `options` argument  
-- Line ~287: `formatted_rows = self._format_rows(rows)` - Removed `options` argument
+1. Line ~145: `def _format_row(self, row, options):` - The `options` parameter is declared but never used
+2. Line ~151: `def _format_rows(self, rows, options):` - Passes unused `options` to `_format_row`
+3. Multiple call sites pass `options` unnecessarily
 
 ## Installation
 
