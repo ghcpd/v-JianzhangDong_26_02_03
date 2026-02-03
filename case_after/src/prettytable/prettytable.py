@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# Minimal PrettyTable implementation with the unused 'options' parameter fixed
+# Minimal PrettyTable implementation with unused 'options' parameter removed
 
 import re
 
@@ -151,7 +151,6 @@ class PrettyTable:
         
         return rows
     
-    # FIXED: Removed unused 'options' parameter
     def _format_row(self, row):
         """Format a row for display"""
         return [
@@ -159,7 +158,6 @@ class PrettyTable:
             for (field, value) in zip(self._field_names, row)
         ]
     
-    # FIXED: Removed unused 'options' parameter from call to _format_row
     def _format_rows(self, rows):
         """Format rows for display"""
         return [self._format_row(row) for row in rows]
@@ -247,7 +245,7 @@ class PrettyTable:
         # Get rows
         rows = self._get_rows(options)
         
-        # Format rows - FIXED: no longer passing options
+        # Format rows
         formatted_rows = self._format_rows(rows)
         
         # Compute widths
@@ -296,7 +294,7 @@ class PrettyTable:
             lines.append("        </tr>")
             lines.append("    </thead>")
         
-        # Data - FIXED: no longer passing options
+        # Data
         lines.append("    <tbody>")
         rows = self._get_rows(options)
         formatted_rows = self._format_rows(rows)
@@ -321,7 +319,7 @@ class PrettyTable:
         if options["header"]:
             lines.append(",".join(self._field_names))
         
-        # Data - FIXED: no longer passing options
+        # Data
         rows = self._get_rows(options)
         formatted_rows = self._format_rows(rows)
         for row in formatted_rows:
